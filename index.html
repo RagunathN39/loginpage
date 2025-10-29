@@ -1,0 +1,181 @@
+<!--
+README / Deployment instructions
+
+1) Create a new GitHub repository (public or private):
+   - Go to https://github.com/new and create a repo (e.g. `login-page`)
+
+2) Locally create files and push:
+   git init
+   git add .
+   git commit -m "Initial commit: login page"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git push -u origin main
+
+3) Enable GitHub Pages (Option A - repository settings):
+   - In the repo, go to Settings → Pages → Source → select branch `main` and folder `/ (root)` → Save.
+   - The site will appear at: https://<your-username>.github.io/<repo-name>/ (may take a minute)
+
+   Option B - use a gh-pages branch or GitHub Actions for more advanced setups.
+
+4) Replace the placeholder logo:
+   - Put your logo file at `assets/logo.png` (or update the <img> src attribute in the HTML).
+   - If you prefer an inline SVG logo, replace the <img> element with the supplied SVG block.
+
+-----
+This single file is a complete, responsive login page you can deploy to GitHub Pages.
+To preview locally, just open this file (index.html) in your browser.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Your App</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#0ea5a4;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef6;background:linear-gradient(180deg,#071029 0%, #071425 60%);display:grid;place-items:center;padding:32px}
+
+    .wrap{width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 420px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+    .hero{padding:48px;display:flex;flex-direction:column;gap:20px;background:linear-gradient(90deg, rgba(255,255,255,0.015), transparent);}
+    .hero h1{margin:0;font-size:28px;line-height:1.05}
+    .hero p{margin:0;color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .feat{background:var(--glass);padding:12px;border-radius:10px;font-size:14px;color:var(--muted)}
+
+    .card{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:flex;flex-direction:column;gap:18px;align-items:stretch}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,#ffffff05,#00000005);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .brand h2{margin:0;font-size:18px}
+
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type="email"],input[type="password"]{padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .actions{display:flex;gap:12px}
+    button{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#032;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .small{font-size:13px;color:var(--muted)}
+    .hint{font-size:12px;color:var(--muted)}
+
+    .footer{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr;}
+      .hero{order:2}
+      .card{order:1}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <section class="hero" aria-label="About">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Inline placeholder logo (replace with your own) -->
+          <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-opacity="0.12" stroke-width="8" />
+            <circle cx="50" cy="50" r="22" fill="none" stroke="white" stroke-opacity="0.18" stroke-width="6" />
+            <circle cx="50" cy="50" r="8" fill="white" />
+          </svg>
+        </div>
+        <div>
+          <h2>Your App</h2>
+          <p class="small">Secure access to your dashboard</p>
+        </div>
+      </div>
+
+      <h1>Welcome back — Good to see you again</h1>
+      <p>Sign in to continue to your account. If you don't have an account, click "Create account".</p>
+
+      <div class="features">
+        <div class="feat">Fast, password-protected login</div>
+        <div class="feat">Client-side validation & UX</div>
+        <div class="feat">Responsive design for all devices</div>
+        <div class="feat">Easy to host on GitHub Pages</div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Login form">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:12px;align-items:center">
+            <!-- If you have a logo file, replace the inline svg above with: <img src="assets/logo.png" alt="Your Logo" style="width:48px;height:48px;object-fit:contain"> -->
+            <div style="width:48px;height:48px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,0.02)">
+              <svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="50" cy="50" r="36" fill="none" stroke="white" stroke-opacity="0.12" stroke-width="6" />
+                <circle cx="50" cy="50" r="12" fill="white" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight:700">Sign in</div>
+              <div class="hint">Enter your account credentials</div>
+            </div>
+          </div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <div style="position:relative;display:flex;align-items:center">
+              <input id="password" name="password" type="password" placeholder="Your password" required style="flex:1" />
+              <button type="button" id="toggle" aria-label="Show password" style="margin-left:8px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)">Show</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <label style="display:flex;align-items:center;gap:8px"><input id="remember" type="checkbox"> Remember me</label>
+            <a href="#" class="small">Forgot password?</a>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Sign in</button>
+            <button type="button" class="secondary" id="create">Create account</button>
+          </div>
+
+          <div class="footer">By signing in you agree to our <a href="#">Terms</a> and <a href="#">Privacy</a>.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple client-side behavior (no backend). For production, replace with secure auth.
+    const form = document.getElementById('loginForm');
+    const toggle = document.getElementById('toggle');
+    const pwd = document.getElementById('password');
+
+    toggle.addEventListener('click', () => {
+      if (pwd.type === 'password') { pwd.type = 'text'; toggle.textContent = 'Hide'; toggle.setAttribute('aria-label','Hide password'); }
+      else { pwd.type = 'password'; toggle.textContent = 'Show'; toggle.setAttribute('aria-label','Show password'); }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+      if (!email || !password) {
+        alert('Please enter both email and password.');
+        return;
+      }
+      // Demo behaviour: show a success message. Replace this with a fetch() to your auth API.
+      alert('Demo sign-in successful for: ' + email + '\n\nTo make this real, POST the credentials to your server from here.');
+    });
+
+    document.getElementById('create').addEventListener('click', () => {
+      alert('Create account flow — implement registration page or connect to your identity provider.');
+    });
+  </script>
+</body>
+</html>
